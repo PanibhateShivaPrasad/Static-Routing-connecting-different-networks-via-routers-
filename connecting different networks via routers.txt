@@ -1,0 +1,96 @@
+Router A
+
+
+enable
+config t
+hostname A
+interface gig0/0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+
+interface gig0/0/1
+ip address 162.10.1.1 255.255.0.0
+no shutdown 
+
+interface gig0/0/2
+ip address 200.10.1.1 255.255.255.0
+no shutdown 
+
+exit
+exit
+
+write
+
+Router B
+
+enable
+config t
+hostname B
+interface gig0/0/0
+ip address 10.1.1.1 255.0.0.0
+no shutdown 
+
+interface gig0/0/1
+ip address 200.10.1.2 255.255.255.0
+no shutdown 
+
+interface gig0/0/2
+ip address 205.10.1.1 255.255.255.0
+no shutdown
+
+exit
+exit
+
+write
+
+
+Router C
+
+enable
+config t
+hostname C
+interface gig0/0/0
+ip address 155.68.10.1 255.255.0.0
+no shutdown 
+
+interface gig0/0/1
+ip address 205.10.1.2 255.255.255.0
+no shutdown 
+
+exit
+exit
+
+write
+
+
+
+all ip's 
+
+ip route 162.10.0.0 255.255.0.0
+ip route 192.168.1.0 255.255.0.0
+ip route 200.10.1.0 255.255.255.0 
+ip route 10.0.0.0 255.0.0.0
+ip route 205.10.1.0 255.255.255.0
+ip route 155.68.0.0 255.255.0.0
+
+
+
+A
+
+ip route 10.0.0.0 255.0.0.0 200.10.1.2
+ip route 205.10.1.0 255.255.255.0 200.10.1.2
+ip route 155.68.0.0 255.255.0.0 200.10.1.2
+
+B
+
+ip route 162.10.0.0 255.255.0.0 200.10.1.1
+ip route 192.168.0.0 255.255.0.0 200.10.1.1
+ip route 155.68.0.0 255.255.0.0 205.10.1.2
+
+c
+
+ip route 162.10.0.0 255.255.0.0 205.10.1.1
+ip route 192.168.0.0 255.255.0.0 205.10.1.1
+ip route 200.10.1.0 255.255.255.0 205.10.1.1
+ip route 10.0.0.0 255.0.0.0 205.10.1.1
+
